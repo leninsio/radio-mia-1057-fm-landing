@@ -121,13 +121,13 @@ export function CoverageSection({
               </div>
             </ScrollReveal>
 
-            {/* CTAs — Clean single-row hierarchy (auto-shows App Store if iosAppUrl is configured) */}
-            <ScrollReveal delay={0.34} className="mt-8 flex flex-wrap sm:flex-nowrap items-center gap-3">
+            {/* CTAs — Clean full-width stack on mobile, single row on sm+ */}
+            <ScrollReveal delay={0.34} className="mt-8 flex flex-col sm:flex-row sm:flex-nowrap items-stretch sm:items-center gap-3">
               <a
                 href={config.contact.androidAppUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-mia-blue px-6 py-3.5 text-sm font-semibold text-white whitespace-nowrap hover:bg-mia-blue-deep transition-all duration-300 hover:shadow-[0_14px_30px_-12px_rgba(35,107,181,0.65)]"
+                className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-mia-blue px-6 py-3.5 text-sm font-semibold text-white whitespace-nowrap hover:bg-mia-blue-deep transition-all duration-300 hover:shadow-[0_14px_30px_-12px_rgba(35,107,181,0.65)]"
               >
                 <Smartphone className="h-4 w-4 shrink-0" />
                 Descargar App Android
@@ -139,7 +139,7 @@ export function CoverageSection({
                   href={config.contact.iosAppUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-mia-ink px-5 py-3.5 text-sm font-semibold text-white whitespace-nowrap hover:bg-mia-console transition-colors duration-300"
+                  className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-mia-ink px-5 py-3.5 text-sm font-semibold text-white whitespace-nowrap hover:bg-mia-console transition-colors duration-300"
                 >
                   <Smartphone className="h-4 w-4 shrink-0" />
                   App Store (iOS)
@@ -149,7 +149,7 @@ export function CoverageSection({
                 <button
                   type="button"
                   onClick={onTogglePlay}
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-transparent px-4 py-3.5 text-sm font-semibold text-mia-ink whitespace-nowrap hover:text-mia-orange transition-colors duration-300 cursor-pointer"
+                  className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-mia-card sm:bg-transparent border border-mia-ink/12 sm:border-transparent px-4 py-3 sm:py-3.5 text-sm font-semibold text-mia-ink whitespace-nowrap hover:border-mia-orange hover:text-mia-orange transition-colors duration-300 cursor-pointer"
                 >
                   <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-mia-card border border-mia-ink/12 text-mia-orange">
                     {isPlaying ? (
