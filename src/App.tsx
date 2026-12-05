@@ -179,9 +179,9 @@ export function App() {
                   </h1>
 
                   <m.p
-                    initial={{ opacity: 0, y: 20, filter: 'blur(6px)' }}
-                    animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                    transition={{ duration: 0.9, delay: 0.55, ease: [0.16, 1, 0.3, 1] }}
+                    initial={{ opacity: 0, y: 12 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.7, delay: 0.38, ease: [0.22, 1, 0.36, 1] }}
                     className="mt-6 text-lg sm:text-xl leading-relaxed text-mia-muted max-w-[54ch]"
                   >
                     Pop, salsa, baladas, merengue y la actualidad de Carrizal, Los Teques y San
@@ -190,9 +190,9 @@ export function App() {
                   </m.p>
 
                   <m.div
-                    initial={{ opacity: 0, y: 20 }}
+                    initial={{ opacity: 0, y: 12 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.85, delay: 0.78, ease: [0.16, 1, 0.3, 1] }}
+                    transition={{ duration: 0.68, delay: 0.52, ease: [0.22, 1, 0.36, 1] }}
                     className="mt-8 flex flex-wrap items-center gap-3.5"
                   >
                     <button
@@ -226,9 +226,9 @@ export function App() {
 
                   {/* Official slogan */}
                   <m.p
-                    initial={{ opacity: 0, y: 10 }}
+                    initial={{ opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.9, delay: 0.95, ease: [0.16, 1, 0.3, 1] }}
+                    transition={{ duration: 0.65, delay: 0.66, ease: [0.22, 1, 0.36, 1] }}
                     className="mt-8 font-display text-base font-semibold text-mia-muted"
                   >
                     {player.config.station.slogan}

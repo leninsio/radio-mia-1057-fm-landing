@@ -27,12 +27,12 @@ export function BlurTextReveal({
         return (
           <m.span
             key={`${word}-${index}`}
-            initial={{ opacity: 0, y: 20, filter: 'blur(10px)' }}
-            animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
             transition={{
-              duration: 0.85,
-              delay: delay + index * 0.065,
-              ease: [0.16, 1, 0.3, 1],
+              duration: 0.65,
+              delay: delay + index * 0.045,
+              ease: [0.22, 1, 0.36, 1],
             }}
             className={`inline-block mr-[0.26em] last:mr-0 ${
               isHighlighted ? highlightClassName : ''
