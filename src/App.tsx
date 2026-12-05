@@ -216,12 +216,12 @@ export function App() {
                     initial={{ opacity: 0, y: 12 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.68, delay: 0.52, ease: [0.22, 1, 0.36, 1] }}
-                    className="mt-7 lg:mt-8 flex flex-wrap items-center gap-3.5"
+                    className="mt-7 lg:mt-8 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-3.5"
                   >
                     <button
                       type="button"
                       onClick={player.togglePlay}
-                      className="inline-flex items-center gap-2.5 rounded-full bg-mia-orange px-6 py-3.5 text-base font-semibold text-white hover:bg-mia-orange-deep transition-all duration-300 hover:shadow-[0_14px_30px_-10px_rgba(245,130,38,0.65)] active:scale-[0.98] cursor-pointer"
+                      className="inline-flex w-full sm:w-auto items-center justify-center gap-2.5 rounded-full bg-mia-orange px-6 py-3.5 text-base font-semibold text-white hover:bg-mia-orange-deep transition-all duration-300 hover:shadow-[0_14px_30px_-10px_rgba(245,130,38,0.65)] active:scale-[0.98] cursor-pointer"
                     >
                       {player.isPlaying ? (
                         <>
@@ -240,7 +240,7 @@ export function App() {
                       href={player.config.contact.whatsappUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-full border border-mia-ink/15 bg-mia-card px-5 py-3.5 text-base font-semibold text-mia-ink hover:border-mia-blue hover:text-mia-blue transition-colors duration-300"
+                      className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-mia-ink/15 bg-mia-card px-5 py-3.5 text-base font-semibold text-mia-ink hover:border-mia-blue hover:text-mia-blue transition-colors duration-300"
                     >
                       <MessageCircle className="h-5 w-5 text-mia-blue" />
                       Escribir a cabina
@@ -252,7 +252,7 @@ export function App() {
                     initial={{ opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.65, delay: 0.66, ease: [0.22, 1, 0.36, 1] }}
-                    className="mt-7 lg:mt-8 font-display text-base font-semibold text-mia-muted"
+                    className="mt-6 lg:mt-8 text-center sm:text-left font-display text-base font-semibold text-mia-muted"
                   >
                     {player.config.station.slogan}
                   </m.p>
