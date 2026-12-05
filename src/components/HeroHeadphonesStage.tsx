@@ -129,20 +129,6 @@ export function HeroHeadphonesStage({
           }
           className="absolute bottom-6 right-6 sm:bottom-8 sm:right-8 z-20 inline-flex h-20 w-20 sm:h-[88px] sm:w-[88px] items-center justify-center rounded-full bg-mia-orange text-white shadow-[0_20px_48px_-10px_rgba(245,130,38,0.8)] hover:bg-mia-orange-deep transition-colors cursor-pointer ring-4 ring-mia-surface"
         >
-          {isPlaying && (
-            <m.span
-              aria-hidden="true"
-              initial={{ scale: 1, opacity: 0 }}
-              animate={{ scale: [1, 1.28], opacity: [0, 0.55, 0] }}
-              transition={{
-                duration: 2.0,
-                times: [0, 0.2, 1],
-                repeat: Infinity,
-                ease: 'easeOut',
-              }}
-              className="pointer-events-none absolute inset-0 rounded-full border-2 border-mia-orange"
-            />
-          )}
           {isBusy ? (
             <Loader2 className="h-8 w-8 animate-spin" />
           ) : isPlaying ? (
