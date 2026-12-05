@@ -132,8 +132,14 @@ export function HeroHeadphonesStage({
           {isPlaying && (
             <m.span
               aria-hidden="true"
-              animate={{ scale: [1, 1.35], opacity: [0.55, 0] }}
-              transition={{ duration: 1.8, repeat: Infinity, ease: 'easeOut' }}
+              initial={{ scale: 1, opacity: 0 }}
+              animate={{ scale: [1, 1.28], opacity: [0, 0.55, 0] }}
+              transition={{
+                duration: 2.0,
+                times: [0, 0.2, 1],
+                repeat: Infinity,
+                ease: 'easeOut',
+              }}
               className="pointer-events-none absolute inset-0 rounded-full border-2 border-mia-orange"
             />
           )}
