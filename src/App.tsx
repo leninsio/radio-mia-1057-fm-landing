@@ -168,8 +168,9 @@ export function App() {
             />
 
             <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8">
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
-                <div className="lg:col-span-6">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-y-6 lg:gap-x-8 lg:gap-y-0 items-center">
+                {/* 1. Main Headline (always first on Mobile & Desktop) */}
+                <div className="lg:col-span-6 lg:col-start-1 lg:row-start-1 lg:self-end">
                   <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.5rem] font-extrabold leading-[1.06] text-mia-ink">
                     <BlurTextReveal
                       text="La señal que acompaña cada hora en los Altos Mirandinos."
@@ -177,12 +178,34 @@ export function App() {
                       delay={0.08}
                     />
                   </h1>
+                </div>
 
+                {/* 2. 3/4 Headphones + Play (second on Mobile right below H1; right column spanning both rows on Desktop) */}
+                <div className="lg:col-span-6 lg:col-start-7 lg:row-start-1 lg:row-span-2">
+                  <HeroHeadphonesStage
+                    config={player.config}
+                    status={player.status}
+                    isPlaying={player.isPlaying}
+                    isBusy={player.isBusy}
+                    volume={player.volume}
+                    isMuted={player.isMuted}
+                    errorMessage={player.errorMessage}
+                    reconnectAttempt={player.reconnectAttempt}
+                    metadata={player.metadata}
+                    onTogglePlay={player.togglePlay}
+                    onVolumeChange={player.setVolume}
+                    onToggleMute={player.toggleMute}
+                    onOpenFallback={() => setShowFallbackPlayer(true)}
+                  />
+                </div>
+
+                {/* 3. Complementary text, CTAs & slogan (below headphones on Mobile; under H1 on Desktop) */}
+                <div className="lg:col-span-6 lg:col-start-1 lg:row-start-2 lg:self-start">
                   <m.p
                     initial={{ opacity: 0, y: 12 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.7, delay: 0.38, ease: [0.22, 1, 0.36, 1] }}
-                    className="mt-6 text-lg sm:text-xl leading-relaxed text-mia-muted max-w-[54ch]"
+                    className="lg:mt-6 text-lg sm:text-xl leading-relaxed text-mia-muted max-w-[54ch]"
                   >
                     Pop, salsa, baladas, merengue y la actualidad de Carrizal, Los Teques y San
                     Antonio. Transmisión en vivo 24/7 en audio digital HD desde el dial{' '}
@@ -193,7 +216,7 @@ export function App() {
                     initial={{ opacity: 0, y: 12 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.68, delay: 0.52, ease: [0.22, 1, 0.36, 1] }}
-                    className="mt-8 flex flex-wrap items-center gap-3.5"
+                    className="mt-7 lg:mt-8 flex flex-wrap items-center gap-3.5"
                   >
                     <button
                       type="button"
@@ -229,28 +252,10 @@ export function App() {
                     initial={{ opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.65, delay: 0.66, ease: [0.22, 1, 0.36, 1] }}
-                    className="mt-8 font-display text-base font-semibold text-mia-muted"
+                    className="mt-7 lg:mt-8 font-display text-base font-semibold text-mia-muted"
                   >
                     {player.config.station.slogan}
                   </m.p>
-                </div>
-
-                <div className="lg:col-span-6">
-                  <HeroHeadphonesStage
-                    config={player.config}
-                    status={player.status}
-                    isPlaying={player.isPlaying}
-                    isBusy={player.isBusy}
-                    volume={player.volume}
-                    isMuted={player.isMuted}
-                    errorMessage={player.errorMessage}
-                    reconnectAttempt={player.reconnectAttempt}
-                    metadata={player.metadata}
-                    onTogglePlay={player.togglePlay}
-                    onVolumeChange={player.setVolume}
-                    onToggleMute={player.toggleMute}
-                    onOpenFallback={() => setShowFallbackPlayer(true)}
-                  />
                 </div>
               </div>
             </div>
