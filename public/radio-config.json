@@ -1,0 +1,29 @@
+{
+  "station": {
+    "name": "Radio Mía 105.7 FM",
+    "frequency": "105.7",
+    "band": "FM",
+    "slogan": "Más que radio... la mejor radio.",
+    "region": "Carrizal, Altos Mirandinos · Estado Miranda",
+    "address": "Av. Las Polonias Viejas, C.C. Montebello, Carrizal, Edo. Miranda, Venezuela"
+  },
+  "stream": {
+    "primaryUrl": "https://server6.globalhostla.com:8042/stream",
+    "fallbackUrl": "http://server6.globalhostla.com:8042/stream",
+    "metadataUrl": "https://server6.globalhostla.com:8042/status-json.xsl",
+    "metadataPollMs": 20000,
+    "fallbackIframeUrl": "https://player.globalstreaming.com.ve/?nr=RADIO%20MIA%20105.7%20FM&s=1&p=42&dr=radiomia1057.com&l=logotipo.png&bgI=fondo.png&c1=F58226&c2=236BB5&c3=F58226&c4=231F20&vt=3&i=radiomia1057&x=radiomia1057&ps=ve.com.globalhost.radiomia",
+    "reconnectMaxAttempts": 5,
+    "reconnectBaseDelayMs": 1500
+  },
+  "contact": {
+    "whatsappNumber": "+58 424-8784546",
+    "whatsappUrl": "https://wa.me/584248784546?text=Hola%20Radio%20M%C3%ADa%20105.7%20FM%2C%20los%20escucho%20en%20vivo%20desde%20la%20web",
+    "instagramHandle": "@radiomia1057",
+    "instagramUrl": "https://instagram.com/radiomia1057",
+    "xHandle": "@radiomia1057",
+    "xUrl": "https://x.com/radiomia1057",
+    "androidAppUrl": "https://play.google.com/store/apps/details?id=ve.com.globalhost.radiomia",
+    "iosAppUrl": ""
+  }
+}

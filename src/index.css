@@ -1,0 +1,226 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+
+  --color-mia-orange: #F58226;
+  --color-mia-orange-deep: #DC6E16;
+  --color-mia-blue: #236BB5;
+  --color-mia-blue-deep: #1B5591;
+  --color-mia-ink: var(--mia-ink);
+  --color-mia-console: #1A1718;
+  --color-mia-surface: var(--mia-surface);
+  --color-mia-card: var(--mia-card);
+  --color-mia-mist: var(--mia-mist);
+  --color-mia-muted: var(--mia-muted);
+}
+
+:root {
+  --mia-surface: #FAF9F6;
+  --mia-card: #FFFFFF;
+  --mia-mist: #EAF2FD;
+  --mia-ink: #231F20;
+  --mia-muted: #57504E;
+  --mia-track: #F1EFEA;
+  --mia-thumb: #CFC7C0;
+}
+
+.dark {
+  --mia-surface: #111011;
+  --mia-card: #1A1819;
+  --mia-mist: #141923;
+  --mia-ink: #F7F4F1;
+  --mia-muted: #B6AEA8;
+  --mia-track: #181617;
+  --mia-thumb: #3A3537;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--mia-surface);
+    color: var(--mia-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100%;
+    overflow-x: hidden;
+    background-color: var(--mia-surface);
+    color: var(--mia-ink);
+    caret-color: var(--color-mia-orange);
+    transition: background-color 300ms ease, color 300ms ease;
+  }
+
+  ::selection {
+    background-color: #F58226;
+    color: #FFFFFF;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+    letter-spacing: -0.025em;
+  }
+
+  a {
+    text-underline-offset: 0.22em;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--color-mia-blue);
+    outline-offset: 2px;
+  }
+}
+
+/* Custom subtle scrollbar themed to Radio Mía */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--mia-track);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--mia-thumb);
+  border-radius: 999px;
+  border: 2px solid var(--mia-track);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #F58226;
+}
+
+/* Custom range slider for volume */
+input[type="range"].mia-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].mia-slider::-webkit-slider-runnable-track {
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+input[type="range"].mia-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  margin-top: -4.5px;
+  border-radius: 999px;
+  background: #F58226;
+  border: 2px solid #FFFFFF;
+  transition: transform 150ms ease;
+}
+
+input[type="range"].mia-slider:hover::-webkit-slider-thumb {
+  transform: scale(1.15);
+}
+
+input[type="range"].mia-slider::-moz-range-track {
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+input[type="range"].mia-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: #F58226;
+  border: 2px solid #FFFFFF;
+}
+
+@keyframes mia-pulse-bar {
+  0%, 100% {
+    transform: scaleY(0.22);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-mia-bar {
+  animation: mia-pulse-bar 1.35s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  transform-origin: bottom;
+}
+
+@keyframes mia-marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.mia-marquee-track {
+  animation: mia-marquee 34s linear infinite;
+}
+
+.mia-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes mia-beam-spin {
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+.mia-border-beam {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+.mia-border-beam::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 170%;
+  aspect-ratio: 1;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg 260deg,
+    rgba(35, 107, 181, 0.75) 295deg,
+    rgba(245, 130, 38, 0.95) 335deg,
+    transparent 360deg
+  );
+  animation: mia-beam-spin 8s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-mia-bar,
+  .mia-marquee-track,
+  .mia-border-beam::before {
+    animation: none;
+  }
+}
