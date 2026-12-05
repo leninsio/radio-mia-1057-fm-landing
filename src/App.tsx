@@ -13,11 +13,9 @@ import { CabinaSection } from './components/CabinaSection';
 import { CoverageSection } from './components/CoverageSection';
 import { HeroHeadphonesStage } from './components/HeroHeadphonesStage';
 import { HeroSoundWaves } from './components/HeroSoundWaves';
-import { ScheduleSection } from './components/ScheduleSection';
 import { StickyMiniPlayer } from './components/StickyMiniPlayer';
 import { BlurTextReveal } from './components/ui/BlurTextReveal';
 import { BroadcastMarquee } from './components/ui/BroadcastMarquee';
-import { getCaracasTime } from './data/schedule';
 import { useRadioPlayer } from './hooks/useRadioPlayer';
 import { useTheme } from './hooks/useTheme';
 
@@ -27,7 +25,6 @@ export function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [showStickyPlayer, setShowStickyPlayer] = useState(false);
   const [showFallbackPlayer, setShowFallbackPlayer] = useState(false);
-  const [caracasTime, setCaracasTime] = useState(() => getCaracasTime());
 
   useEffect(() => {
     const onScroll = () => {
@@ -36,13 +33,6 @@ export function App() {
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
     return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
-  useEffect(() => {
-    const timer = window.setInterval(() => {
-      setCaracasTime(getCaracasTime());
-    }, 30_000);
-    return () => window.clearInterval(timer);
   }, []);
 
   return (
@@ -66,9 +56,6 @@ export function App() {
             <nav aria-label="Navegación principal" className="hidden md:flex items-center gap-8 text-sm font-medium text-mia-muted">
               <a href="#inicio" className="hover:text-mia-ink transition-colors">
                 En Vivo
-              </a>
-              <a href="#programacion" className="hover:text-mia-ink transition-colors">
-                Programación
               </a>
               <a href="#cobertura" className="hover:text-mia-ink transition-colors">
                 Cobertura
@@ -136,13 +123,6 @@ export function App() {
                   className="rounded-xl px-3 py-2 text-mia-ink hover:bg-mia-ink/5 hover:text-mia-orange transition-colors"
                 >
                   En Vivo
-                </a>
-                <a
-                  href="#programacion"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="rounded-xl px-3 py-2 text-mia-ink hover:bg-mia-ink/5 hover:text-mia-orange transition-colors"
-                >
-                  Programación
                 </a>
                 <a
                   href="#cobertura"
@@ -306,16 +286,6 @@ export function App() {
             </section>
           )}
 
-          {/* Programación — Interactive Broadcast Schedule Stage */}
-          <ScheduleSection
-            caracasHour={caracasTime.hour}
-            caracasMinute={caracasTime.minute}
-            caracasFormatted={caracasTime.formatted}
-            isPlaying={player.isPlaying}
-            whatsappUrl={player.config.contact.whatsappUrl}
-            onTogglePlay={player.togglePlay}
-          />
-
           {/* Cobertura y App — Interactive Smartphone Mockup Stage */}
           <CoverageSection
             config={player.config}
@@ -347,9 +317,6 @@ export function App() {
               <nav aria-label="Enlaces del pie de página" className="flex flex-wrap items-center gap-6 text-sm text-[#C9C1BC]">
                 <a href="#inicio" className="hover:text-white transition-colors">
                   En Vivo
-                </a>
-                <a href="#programacion" className="hover:text-white transition-colors">
-                  Programación
                 </a>
                 <a href="#cobertura" className="hover:text-white transition-colors">
                   Cobertura

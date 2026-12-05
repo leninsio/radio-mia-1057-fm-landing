@@ -29,13 +29,10 @@ La carpeta **`dist/`** incluida en este paquete ya está compilada y lista para 
 │   ├── components/
 │   │   ├── HeroHeadphonesStage.tsx  # Reproductor principal con audífonos 3/4 y botón Play
 │   │   ├── HeroSoundWaves.tsx       # Ondas reactivas al audio en vivo (Canvas + Web Audio API)
-│   │   ├── ScheduleSection.tsx      # Parrilla interactiva con hora de Venezuela (VET)
 │   │   ├── CoverageSection.tsx      # Cobertura Altos Mirandinos + mockup móvil interactivo
 │   │   ├── CabinaSection.tsx        # Compositor directo a WhatsApp de cabina + redes
 │   │   ├── StickyMiniPlayer.tsx     # Mini-reproductor flotante al hacer scroll
 │   │   └── ui/                      # Primitivos ligeros de animación (BlurText, BorderBeam, Marquee, Spotlight)
-│   ├── data/
-│   │   └── schedule.ts              # Parrilla de programación editable
 │   ├── hooks/
 │   │   ├── useRadioPlayer.ts        # Motor de audio HTML5, reconexión automática y metadatos Icecast
 │   │   └── useTheme.ts              # Modo claro / oscuro con persistencia en localStorage
