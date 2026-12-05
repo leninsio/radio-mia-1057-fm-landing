@@ -39,7 +39,7 @@ export function App() {
     <LazyMotion features={domMax}>
       <div className="min-h-screen flex flex-col bg-mia-surface text-mia-ink">
         {/* Top Navigation */}
-        <header className="sticky top-0 z-30 bg-mia-surface/90 backdrop-blur-md border-b border-mia-ink/10 transition-colors duration-300">
+        <header className="sticky top-0 z-30 bg-mia-surface/90 backdrop-blur-md border-b border-mia-ink/10">
           <div className="mx-auto max-w-6xl px-5 sm:px-8 h-18 flex items-center justify-between gap-4">
             <a
               href="#inicio"

@@ -39,16 +39,16 @@ export function CoverageSection({
   return (
     <section
       id="cobertura"
-      className="relative overflow-hidden py-20 sm:py-28 bg-mia-mist border-t border-mia-blue/12 transition-colors duration-300"
+      className="relative overflow-hidden py-20 sm:py-28 bg-mia-mist border-t border-mia-blue/12"
     >
       {/* Subtle ambient glow behind the phone stage */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 right-[8%] -translate-y-1/2 h-[420px] w-[420px] rounded-full bg-mia-blue/15 blur-[100px]"
+        className="pointer-events-none absolute top-1/2 right-[8%] -translate-y-1/2 h-[420px] w-[420px] rounded-full bg-mia-blue/15 blur-[100px] transform-gpu"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-[-10%] right-[22%] h-[280px] w-[280px] rounded-full bg-mia-orange/15 blur-[95px]"
+        className="pointer-events-none absolute bottom-[-10%] right-[22%] h-[280px] w-[280px] rounded-full bg-mia-orange/15 blur-[95px] transform-gpu"
       />
 
       <div className="relative mx-auto max-w-6xl px-5 sm:px-8">

@@ -54,7 +54,6 @@
     background-color: var(--mia-surface);
     color: var(--mia-ink);
     caret-color: var(--color-mia-orange);
-    transition: background-color 300ms ease, color 300ms ease;
   }
 
   ::selection {
