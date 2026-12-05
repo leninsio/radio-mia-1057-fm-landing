@@ -54,22 +54,33 @@ export function HeroHeadphonesStage({
     >
       {/* Visual Stage: 3/4 Headphones Mockup + Acoustic Rings + Floating Play Button */}
       <div className="relative flex items-center justify-center w-full max-w-[440px] aspect-square">
-        {/* Expanding acoustic pulse rings behind headphones when playing */}
+        {/* Expanding acoustic pulse rings behind headphones when playing (smooth fade-in, no frozen ring or edge clipping) */}
         {isPlaying && (
           <>
             <m.span
               aria-hidden="true"
-              initial={{ scale: 0.72, opacity: 0.55 }}
-              animate={{ scale: 1.18, opacity: 0 }}
-              transition={{ duration: 2.6, repeat: Infinity, ease: 'easeOut' }}
-              className="pointer-events-none absolute h-[76%] w-[76%] rounded-full border-2 border-mia-orange/50"
+              initial={{ scale: 0.68, opacity: 0 }}
+              animate={{ scale: [0.68, 1.04], opacity: [0, 0.55, 0] }}
+              transition={{
+                duration: 2.6,
+                times: [0, 0.2, 1],
+                repeat: Infinity,
+                ease: 'easeOut',
+              }}
+              className="pointer-events-none absolute h-[72%] w-[72%] rounded-full border-2 border-mia-orange/60"
             />
             <m.span
               aria-hidden="true"
-              initial={{ scale: 0.72, opacity: 0.45 }}
-              animate={{ scale: 1.24, opacity: 0 }}
-              transition={{ duration: 2.6, delay: 1.3, repeat: Infinity, ease: 'easeOut' }}
-              className="pointer-events-none absolute h-[76%] w-[76%] rounded-full border-2 border-mia-blue/40"
+              initial={{ scale: 0.68, opacity: 0 }}
+              animate={{ scale: [0.68, 1.04], opacity: [0, 0.48, 0] }}
+              transition={{
+                duration: 2.6,
+                times: [0, 0.2, 1],
+                delay: 1.3,
+                repeat: Infinity,
+                ease: 'easeOut',
+              }}
+              className="pointer-events-none absolute h-[72%] w-[72%] rounded-full border-2 border-mia-blue/50"
             />
           </>
         )}
@@ -84,7 +95,7 @@ export function HeroHeadphonesStage({
           }`}
         />
 
-        {/* Floating 3/4 Studio Headphones (true transparent PNG cutout) */}
+        {/* Floating 3/4 Studio Headphones (true transparent PNG cutout + white rim in dark mode) */}
         <m.div
           animate={
             isPlaying
@@ -96,12 +107,12 @@ export function HeroHeadphonesStage({
             repeat: Infinity,
             ease: 'easeInOut',
           }}
-          className="relative z-10 w-[88%] sm:w-[92%] select-none"
+          className="relative z-10 w-[86%] sm:w-[90%] select-none"
         >
           <img
             src="./assets/hero-headphones.png"
             alt="Audífonos de estudio Radio Mía 105.7 FM en perspectiva 3/4"
-            className="w-full h-auto object-contain drop-shadow-[0_28px_36px_rgba(35,31,32,0.22)] dark:drop-shadow-[0_28px_46px_rgba(0,0,0,0.65)]"
+            className="mia-headphones-img w-full h-auto object-contain"
           />
         </m.div>
 
