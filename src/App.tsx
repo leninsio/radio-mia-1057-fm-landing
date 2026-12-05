@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { LazyMotion, domMax, m } from 'motion/react';
+import { AnimatePresence, LazyMotion, domMax, m } from 'motion/react';
 import {
   Menu,
   MessageCircle,
@@ -119,42 +119,48 @@ export function App() {
             </div>
           </div>
 
-          {/* Mobile Menu */}
-          {mobileMenuOpen && (
-            <nav
-              aria-label="Menú móvil"
-              className="md:hidden border-t border-mia-ink/8 bg-mia-surface px-5 py-4 flex flex-col gap-3 text-base font-medium"
-            >
-              <a
-                href="#inicio"
-                onClick={() => setMobileMenuOpen(false)}
-                className="py-1.5 text-mia-ink hover:text-mia-orange"
+          {/* Mobile Menu — absolute overlay so it never shifts page layout */}
+          <AnimatePresence>
+            {mobileMenuOpen && (
+              <m.nav
+                aria-label="Menú móvil"
+                initial={{ opacity: 0, y: -10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                className="md:hidden absolute left-0 right-0 top-full z-40 border-b border-mia-ink/10 bg-mia-surface/98 backdrop-blur-lg px-5 py-4 flex flex-col gap-2 text-base font-medium shadow-[0_20px_40px_-16px_rgba(35,31,32,0.22)]"
               >
-                En Vivo
-              </a>
-              <a
-                href="#programacion"
-                onClick={() => setMobileMenuOpen(false)}
-                className="py-1.5 text-mia-ink hover:text-mia-orange"
-              >
-                Programación
-              </a>
-              <a
-                href="#cobertura"
-                onClick={() => setMobileMenuOpen(false)}
-                className="py-1.5 text-mia-ink hover:text-mia-orange"
-              >
-                Cobertura
-              </a>
-              <a
-                href="#cabina"
-                onClick={() => setMobileMenuOpen(false)}
-                className="py-1.5 text-mia-ink hover:text-mia-orange"
-              >
-                Contacto con Cabina
-              </a>
-            </nav>
-          )}
+                <a
+                  href="#inicio"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="rounded-xl px-3 py-2 text-mia-ink hover:bg-mia-ink/5 hover:text-mia-orange transition-colors"
+                >
+                  En Vivo
+                </a>
+                <a
+                  href="#programacion"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="rounded-xl px-3 py-2 text-mia-ink hover:bg-mia-ink/5 hover:text-mia-orange transition-colors"
+                >
+                  Programación
+                </a>
+                <a
+                  href="#cobertura"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="rounded-xl px-3 py-2 text-mia-ink hover:bg-mia-ink/5 hover:text-mia-orange transition-colors"
+                >
+                  Cobertura
+                </a>
+                <a
+                  href="#cabina"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="rounded-xl px-3 py-2 text-mia-ink hover:bg-mia-ink/5 hover:text-mia-orange transition-colors"
+                >
+                  Contacto con Cabina
+                </a>
+              </m.nav>
+            )}
+          </AnimatePresence>
         </header>
 
         <main className="flex-1">

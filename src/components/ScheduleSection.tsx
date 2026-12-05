@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { AnimatePresence, m } from 'motion/react';
+import { AnimatePresence, LayoutGroup, m } from 'motion/react';
 import { Clock, MessageCircle, Pause, Play, Radio } from 'lucide-react';
 import {
   SCHEDULE_SLOTS,
@@ -83,54 +83,56 @@ export function ScheduleSection({
             </div>
 
             {/* Period filter with smooth Motion sliding pill */}
-            <div
-              role="tablist"
-              aria-label="Filtrar programación por franja del día"
-              className="inline-flex items-center rounded-full bg-mia-surface p-1 border border-mia-ink/10 self-start"
-            >
-              {PERIOD_FILTERS.map((item) => {
-                const active = filter === item.id;
-                return (
-                  <button
-                    key={item.id}
-                    role="tab"
-                    type="button"
-                    aria-selected={active}
-                    onClick={() => setFilter(item.id)}
-                    className={`relative rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
-                      active ? 'text-white dark:text-[#111011]' : 'text-mia-muted hover:text-mia-ink'
-                    }`}
-                  >
-                    {active && (
-                      <m.span
-                        layoutId="schedulePeriodPill"
-                        transition={{ type: 'spring', stiffness: 220, damping: 28 }}
-                        className="absolute inset-0 rounded-full bg-mia-ink"
-                      />
-                    )}
-                    <span className="relative z-10">{item.label}</span>
-                  </button>
-                );
-              })}
-            </div>
+            <LayoutGroup id="schedule-periods">
+              <div
+                role="tablist"
+                aria-label="Filtrar programación por franja del día"
+                className="inline-flex items-center rounded-full bg-mia-surface p-1 border border-mia-ink/10 self-start"
+              >
+                {PERIOD_FILTERS.map((item) => {
+                  const active = filter === item.id;
+                  return (
+                    <button
+                      key={item.id}
+                      role="tab"
+                      type="button"
+                      aria-selected={active}
+                      onClick={() => setFilter(item.id)}
+                      className={`relative rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
+                        active ? 'text-white dark:text-[#111011]' : 'text-mia-muted hover:text-mia-ink'
+                      }`}
+                    >
+                      {active && (
+                        <m.span
+                          layoutId="schedulePeriodPill"
+                          transition={{ type: 'spring', stiffness: 360, damping: 32, mass: 0.75 }}
+                          className="absolute inset-0 rounded-full bg-mia-ink"
+                        />
+                      )}
+                      <span className="relative z-10">{item.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </LayoutGroup>
           </div>
         </ScrollReveal>
 
         {/* Interactive Split Stage: Spotlight Console (left, static) + Tactile Schedule Rail (right) */}
         <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           {/* Spotlight Card — static, does not stick on scroll */}
-          <ScrollReveal delay={0.12} className="lg:col-span-5">
+          <div className="lg:col-span-5">
             <SpotlightCard
               spotlightColor="rgba(245, 130, 38, 0.22)"
               className="rounded-2xl bg-mia-console text-white p-6 sm:p-8 shadow-[0_24px_60px_-24px_rgba(35,31,32,0.5)] border border-white/10"
             >
-              <AnimatePresence mode="wait">
+              <AnimatePresence mode="wait" initial={false}>
                 <m.div
                   key={activeSlot.id}
-                  initial={{ opacity: 0, y: 16, filter: 'blur(6px)' }}
-                  animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                  exit={{ opacity: 0, y: -12, filter: 'blur(4px)' }}
-                  transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -4 }}
+                  transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
                 >
                   <div className="flex items-center justify-between gap-3">
                     <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-mia-orange">
@@ -235,46 +237,45 @@ export function ScheduleSection({
                 </m.div>
               </AnimatePresence>
             </SpotlightCard>
-          </ScrollReveal>
+          </div>
 
-          {/* Interactive Schedule Rail */}
+          {/* Interactive Schedule Rail — lightweight GPU-only transitions */}
           <div className="lg:col-span-7">
-            <ul className="space-y-2.5" role="listbox" aria-label="Franjas horarias">
-              {visibleSlots.map((slot, index) => {
-                const isSelected = slot.id === activeSlot.id;
-                const isLive = slot.id === liveSlot.id;
+            <LayoutGroup id="schedule-slots">
+              <ul className="space-y-2.5" role="listbox" aria-label="Franjas horarias">
+                {visibleSlots.map((slot, index) => {
+                  const isSelected = slot.id === activeSlot.id;
+                  const isLive = slot.id === liveSlot.id;
 
-                return (
-                  <m.li
-                    key={slot.id}
-                    layout
-                    initial={{ opacity: 0, y: 24, filter: 'blur(5px)' }}
-                    whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                    viewport={{ once: true, amount: 0.2 }}
-                    transition={{
-                      duration: 0.78,
-                      delay: index * 0.1,
-                      ease: [0.16, 1, 0.3, 1],
-                    }}
-                  >
-                    <button
-                      type="button"
-                      role="option"
-                      aria-selected={isSelected}
-                      onClick={() => setSelectedId(slot.id)}
-                      className={`group relative w-full text-left rounded-2xl px-5 py-4 sm:px-6 sm:py-5 transition-colors duration-300 cursor-pointer border ${
-                        isSelected
-                          ? 'border-mia-blue/30 bg-transparent'
-                          : 'border-mia-ink/8 bg-mia-surface/50 hover:border-mia-ink/20 hover:bg-mia-surface'
-                      }`}
+                  return (
+                    <m.li
+                      key={slot.id}
+                      initial={{ opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{
+                        duration: 0.28,
+                        delay: index * 0.035,
+                        ease: [0.22, 1, 0.36, 1],
+                      }}
                     >
-                      {isSelected && (
-                        <m.span
-                          layoutId="activeScheduleSlotBg"
-                          transition={{ type: 'spring', stiffness: 200, damping: 28 }}
-                          className="absolute inset-0 rounded-2xl bg-mia-mist"
-                        />
-                      )}
+                      <button
+                        type="button"
+                        role="option"
+                        aria-selected={isSelected}
+                        onClick={() => setSelectedId(slot.id)}
+                        className={`group relative w-full text-left rounded-2xl px-5 py-4 sm:px-6 sm:py-5 transition-colors duration-200 cursor-pointer border ${
+                          isSelected
+                            ? 'border-mia-blue/30 bg-transparent'
+                            : 'border-mia-ink/8 bg-mia-surface/50 hover:border-mia-ink/20 hover:bg-mia-surface'
+                        }`}
+                      >
+                        {isSelected && (
+                          <m.span
+                            layoutId="activeScheduleSlotBg"
+                            transition={{ type: 'spring', stiffness: 340, damping: 32, mass: 0.8 }}
+                            className="absolute inset-0 rounded-2xl bg-mia-mist"
+                          />
+                        )}
 
                       <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4">
                         <div className="flex items-center gap-3.5 min-w-0">
@@ -318,11 +319,12 @@ export function ScheduleSection({
                           </span>
                         </div>
                       </div>
-                    </button>
-                  </m.li>
-                );
-              })}
-            </ul>
+                      </button>
+                    </m.li>
+                  );
+                })}
+              </ul>
+            </LayoutGroup>
           </div>
         </div>
       </div>
