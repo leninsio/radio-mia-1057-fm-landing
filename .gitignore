@@ -1,5 +1,15 @@
+# Dependencies
 node_modules/
+
+# Build output
 dist/
+*.tsbuildinfo
+
+# Local tooling and packaging artifacts
+.atl/
+*.zip
+
+# OS and local overrides
 .DS_Store
 *.local
-*.zip
+*.log

@@ -1,69 +1,205 @@
-# Radio Mía 105.7 FM — Landing Page Oficial (Aporte de Pasantías)
+# Radio Mía 105.7 FM — Landing Page Oficial
 
-Landing page moderna, responsiva (móvil, tablet y escritorio), con modo claro/oscuro y reproductor nativo conectado directamente al streaming HD en vivo de **Radio Mía 105.7 FM** (`radiomia1057.com`).
+Sitio web oficial de **Radio Mía 105.7 FM** (Carrizal, Altos Mirandinos, Estado Miranda):
+landing page responsiva con reproductor de streaming en vivo, cobertura, contacto directo
+a cabina por WhatsApp, enlaces a redes sociales y descarga de la app móvil.
 
----
+Construido como sitio **100% estático** con React 19, TypeScript, Vite 6 y Tailwind CSS v4.
+No requiere backend, base de datos ni servidor Node.js en producción: se puede desplegar
+directamente en **Vercel** o publicar en **cPanel** generando el build con `pnpm build`.
 
-## Despliegue rápido en cPanel (sin instalar nada)
-
-La carpeta **`dist/`** incluida en este paquete ya está compilada y lista para producción:
-
-1. Entra al **Administrador de Archivos** de cPanel en `radiomia1057.com` y abre `public_html/`.
-2. Respalda el `index.html` anterior (el iframe actual) y sube todo el contenido de la carpeta **`dist/`** (`index.html`, `radio-config.json` y la carpeta `assets/`).
-3. Si alguna vez cambian el servidor de streaming, redes, WhatsApp o publican la app de iOS, solo edita **`radio-config.json`** directo en cPanel sin recompilar.
-
-> Para detalles técnicos sobre Icecast, CORS, HTTPS y cómo activar el nombre de la canción en vivo (*Now Playing*), consulta **[CONEXION-RADIO.md](./CONEXION-RADIO.md)**.
+- **Sitio en producción:** <https://radiomia1057.com>
+- **Repositorio:** <https://github.com/leninsio/radio-mia-1057-fm-landing>
+- **Documentación técnica de la señal:** [docs/CONEXION-RADIO.md](./docs/CONEXION-RADIO.md)
 
 ---
 
-## Estructura del proyecto
+## 1. Requisitos
+
+| Herramienta | Versión mínima |
+| ----------- | -------------- |
+| Node.js     | 20 LTS         |
+| pnpm        | 9              |
+
+El proyecto usa `pnpm` (definido por `pnpm-lock.yaml`). No uses `npm` ni `yarn` para
+instalar dependencias, ya que el lockfile no se respetaría.
+
+---
+
+## 2. Despliegue en Vercel (recomendado)
+
+Vercel detecta el proyecto como **Vite** de forma automática. La configuración incluida en
+[`vercel.json`](./vercel.json) fija el comando de build, la carpeta de salida y las cabeceras
+de caché, por lo que no hace falta ajustar nada en el panel.
+
+### Opción A — Desde GitHub (recomendado)
+
+1. Entra a <https://vercel.com/new> e importa el repositorio
+   `leninsio/radio-mia-1057-fm-landing`.
+2. Verifica los valores detectados (o confírmalos manualmente):
+
+   | Ajuste              | Valor         |
+   | ------------------- | ------------- |
+   | Framework Preset    | `Vite`        |
+   | Install Command     | `pnpm install`|
+   | Build Command       | `pnpm build`  |
+   | Output Directory    | `dist`        |
+   | Node.js Version     | 20.x o 22.x   |
+
+3. Pulsa **Deploy**. Cada `git push` a `main` genera un despliegue de producción y cada
+   pull request un preview URL.
+4. En **Settings → Domains**, agrega `radiomia1057.com` (y `www` si aplica) y configura los
+   registros DNS que Vercel indique. El certificado HTTPS se emite automáticamente.
+
+### Opción B — Desde la carpeta local (Vercel CLI)
+
+Útil para entregar sin depender de GitHub. Desde la raíz del proyecto:
+
+```bash
+pnpm dlx vercel login     # autenticación con la cuenta de Vercel
+pnpm dlx vercel           # despliegue de preview
+pnpm dlx vercel --prod    # despliegue de producción
+```
+
+El CLI sube la carpeta, ejecuta `pnpm install && pnpm build` en la nube y publica `dist/`.
+No se suben `node_modules/`, `dist/` ni archivos ignorados por `.gitignore`.
+
+> **Sin variables de entorno.** El sitio no consume claves ni secretos: toda la
+> configuración editorial vive en `public/radio-config.json`.
+
+---
+
+## 3. Despliegue en cPanel (alternativa institucional)
+
+El sitio también funciona en el hosting Apache actual de la emisora, sin Node.js:
+
+```bash
+pnpm install
+pnpm build
+```
+
+1. Abre el **Administrador de Archivos** de cPanel y entra a `public_html/`.
+2. Respalda el `index.html` anterior.
+3. Sube **el contenido** de `dist/` (`index.html`, `radio-config.json` y la carpeta `assets/`).
+4. Listo. Al ser un build con rutas relativas (`base: './'`), funciona tanto en la raíz del
+   dominio como en un subdirectorio.
+
+En cPanel puedes editar `radio-config.json` directamente en el servidor cuando cambien el
+stream, las redes o el WhatsApp, **sin volver a compilar**. En Vercel, en cambio, el archivo
+forma parte del despliegue: edítalo en `public/radio-config.json`, haz commit y push.
+
+---
+
+## 4. Configuración editorial: `public/radio-config.json`
+
+Toda la información variable del sitio se lee en tiempo de ejecución desde
+[`public/radio-config.json`](./public/radio-config.json). El archivo se copia tal cual a
+`dist/` en cada build.
+
+| Campo                          | Descripción                                                                 |
+| ------------------------------ | --------------------------------------------------------------------------- |
+| `station.name`                 | Nombre comercial de la emisora.                                             |
+| `station.frequency` / `band`   | Frecuencia y banda (105.7 FM).                                              |
+| `station.slogan`               | Lema institucional mostrado en el hero.                                     |
+| `station.region` / `address`   | Cobertura y dirección física.                                               |
+| `stream.primaryUrl`            | URL HTTPS del stream Icecast escuchado por el reproductor.                  |
+| `stream.fallbackUrl`           | URL alternativa del stream si el proveedor la expone.                       |
+| `stream.metadataUrl`           | Endpoint `status-json.xsl` para "Sonando ahora" y oyentes.                  |
+| `stream.metadataPollMs`        | Frecuencia de consulta de metadatos en milisegundos (por defecto 20000).    |
+| `stream.fallbackIframeUrl`     | Reproductor externo de respaldo tras agotar los reintentos.                 |
+| `stream.reconnectMaxAttempts`  | Número de reconexiones automáticas antes de ofrecer el respaldo.            |
+| `stream.reconnectBaseDelayMs`  | Base del backoff exponencial entre reintentos.                              |
+| `contact.whatsappNumber`       | Número visible de cabina.                                                   |
+| `contact.whatsappUrl`          | Enlace `wa.me` usado por los botones de contacto.                           |
+| `contact.instagramUrl` / `xUrl`| Perfiles oficiales de redes sociales.                                       |
+| `contact.androidAppUrl`        | Ficha de Google Play.                                                       |
+| `contact.iosAppUrl`            | Ficha de App Store. Si está vacío, el botón de iOS no se muestra.           |
+
+### Cambiar la señal en vivo
+
+Edita `stream.primaryUrl`, `stream.metadataUrl` y, si aplica, `stream.fallbackUrl`, usando
+siempre **HTTPS** en el stream y en el endpoint de metadatos. El servidor debe permitir CORS
+para que el analizador de ondas y la lectura de metadatos funcionen en todos los navegadores.
+Los detalles de Icecast, CORS, HTTPS y activación de *Now Playing* están en
+[docs/CONEXION-RADIO.md](./docs/CONEXION-RADIO.md).
+
+### Cambiar redes, WhatsApp o app iOS
+
+Edita los campos de `contact`. El botón de App Store aparece automáticamente en cuanto
+`iosAppUrl` tenga una URL válida; para ocultarlo, déjalo como cadena vacía.
+
+### Cambiar textos de la emisora
+
+Edita `station`. Los valores se combinan con los predeterminados del código
+(`src/lib/radioStream.ts`), por lo que puedes declarar solo los campos que necesites.
+
+---
+
+## 5. Arquitectura
 
 ```text
-├── dist/                        # Build estático listo para subir a cPanel (public_html/)
+radio-mia-1057-fm-landing/
 ├── public/
 │   ├── assets/
-│   │   ├── logotipo.png         # Logotipo oficial de Radio Mía 105.7 FM
-│   │   └── hero-headphones.png  # Mockup 3/4 de audífonos con transparencia PNG
-│   └── radio-config.json        # Configuración editable en caliente (stream, redes, contacto)
+│   │   ├── logotipo.png            # Logotipo oficial
+│   │   └── hero-headphones.png     # Mockup 3/4 de audífonos (PNG transparente)
+│   └── radio-config.json           # Configuración editorial en caliente
 ├── src/
 │   ├── components/
-│   │   ├── HeroHeadphonesStage.tsx  # Reproductor principal con audífonos 3/4 y botón Play
-│   │   ├── HeroSoundWaves.tsx       # Ondas reactivas al audio en vivo (Canvas + Web Audio API)
-│   │   ├── CoverageSection.tsx      # Cobertura Altos Mirandinos + mockup móvil interactivo
-│   │   ├── CabinaSection.tsx        # Compositor directo a WhatsApp de cabina + redes
-│   │   ├── StickyMiniPlayer.tsx     # Mini-reproductor flotante al hacer scroll
-│   │   └── ui/                      # Primitivos ligeros de animación (BlurText, BorderBeam, Marquee, Spotlight)
+│   │   ├── HeroHeadphonesStage.tsx # Reproductor principal
+│   │   ├── HeroSoundWaves.tsx      # Ondas reactivas (Canvas + Web Audio API)
+│   │   ├── CoverageSection.tsx     # Cobertura y mockup móvil interactivo
+│   │   ├── CabinaSection.tsx       # Contacto a cabina por WhatsApp y redes
+│   │   ├── StickyMiniPlayer.tsx    # Mini-reproductor flotante al hacer scroll
+│   │   └── ui/                     # Primitivos de animación reutilizables
 │   ├── hooks/
-│   │   ├── useRadioPlayer.ts        # Motor de audio HTML5, reconexión automática y metadatos Icecast
-│   │   └── useTheme.ts              # Modo claro / oscuro con persistencia en localStorage
+│   │   ├── useRadioPlayer.ts       # Motor HTML5, reconexión y metadatos Icecast
+│   │   └── useTheme.ts             # Modo claro/oscuro persistido
 │   ├── lib/
-│   │   ├── radioStream.ts           # Lógica pura de configuración, reconexión y parsing Icecast
-│   │   └── radioStream.test.ts      # Pruebas unitarias (Vitest)
+│   │   ├── radioStream.ts          # Lógica pura: config, reconexión y parsing
+│   │   └── radioStream.test.ts     # Pruebas unitarias (Vitest)
 │   ├── App.tsx
 │   ├── index.css
 │   └── main.tsx
-├── CONEXION-RADIO.md            # Guía técnica para los ingenieros de la emisora
+├── docs/
+│   └── CONEXION-RADIO.md           # Guía técnica para ingeniería de la emisora
+├── index.html
+├── vercel.json                     # Build, caché y cabeceras para Vercel
 └── README.md
 ```
 
+### Cómo funciona el reproductor
+
+1. Al cargar, `useRadioPlayer` solicita `./radio-config.json` y mezcla el resultado con los
+   valores predeterminados del código.
+2. Al pulsar **Play**, se crea un `<audio crossOrigin="anonymous" preload="none">` que apunta
+   al stream. No se consume tráfico hasta la interacción del oyente.
+3. Si la conexión se corta, se reintenta con backoff exponencial acotado; tras agotar los
+   intentos se ofrece el reproductor externo de respaldo.
+4. Cada 20 segundos se consulta `status-json.xsl` para mostrar oyentes y "Sonando ahora".
+   Si el encoder no envía metadatos, se muestra *"Señal HD en Vivo · 24/7"*.
+
 ---
 
-## Stack y rendimiento
-
-- **React 19 + TypeScript (modo estricto) + Vite 6 + Tailwind CSS v4**
-- **Animaciones ligeras:** `motion` con `LazyMotion` + CSS nativo + Canvas nativo con Web Audio API (`0 KB` de librería de visualizador).
-- **100% estático:** no requiere Node.js ni base de datos en el servidor de la emisora (funciona directo en Apache/cPanel).
-- **Accesibilidad y rendimiento:** `preload="none"` para no consumir datos móviles hasta pulsar Play, soporte `prefers-reduced-motion` y contraste verificado en modo claro y oscuro.
-
----
-
-## Comandos para desarrollo local
-
-Requiere Node.js 20+ y `pnpm`:
+## 6. Comandos
 
 ```bash
 pnpm install      # Instalar dependencias
 pnpm dev          # Servidor de desarrollo local
-pnpm test         # Ejecutar pruebas unitarias del motor de streaming
-pnpm build        # Compilar versión estática de producción en dist/
+pnpm test         # Pruebas unitarias del motor de streaming
+pnpm build        # Verificación TypeScript + build estático en dist/
+pnpm preview      # Previsualizar el build de producción
 ```
+
+El build ejecuta `tsc -b` (TypeScript estricto) y `vite build`; cualquier error de tipos
+detiene la compilación.
+
+---
+
+## 7. Checklist de entrega
+
+- [ ] `pnpm test` y `pnpm build` en verde.
+- [ ] `public/radio-config.json` con stream, redes, WhatsApp y `iosAppUrl` actualizados.
+- [ ] Repositorio conectado a Vercel y dominio con HTTPS activo.
+- [ ] Verificar reproducción en iOS Safari, Android Chrome y escritorio.
+- [ ] Compartir [docs/CONEXION-RADIO.md](./docs/CONEXION-RADIO.md) con ingeniería de la emisora.
