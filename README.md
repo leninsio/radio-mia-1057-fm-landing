@@ -28,9 +28,7 @@ instalar dependencias, ya que el lockfile no se respetaría.
 
 ## 2. Despliegue en Vercel (recomendado)
 
-Vercel detecta el proyecto como **Vite** de forma automática. La configuración incluida en
-[`vercel.json`](./vercel.json) fija el comando de build, la carpeta de salida y las cabeceras
-de caché, por lo que no hace falta ajustar nada en el panel.
+Vercel detecta el proyecto como **Vite** de forma automática (`pnpm install`, `pnpm build`, carpeta de salida `dist`), por lo que no requiere ningún archivo `vercel.json` en la raíz para desplegarse.
 
 ### Opción A — Desde GitHub (recomendado)
 
@@ -66,6 +64,29 @@ No se suben `node_modules/`, `dist/` ni archivos ignorados por `.gitignore`.
 
 > **Sin variables de entorno.** El sitio no consume claves ni secretos: toda la
 > configuración editorial vive en `public/radio-config.json`.
+
+### Configuración opcional de `vercel.json`
+
+Si en el futuro el equipo desea personalizar cabeceras de caché o seguridad en Vercel, puede crear opcionalmente un `vercel.json` en la raíz del proyecto como este:
+
+```json
+{
+  "framework": "vite",
+  "installCommand": "pnpm install",
+  "buildCommand": "pnpm build",
+  "outputDirectory": "dist",
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+    },
+    {
+      "source": "/radio-config.json",
+      "headers": [{ "key": "Cache-Control", "value": "no-store" }]
+    }
+  ]
+}
+```
 
 ---
 
@@ -164,7 +185,7 @@ radio-mia-1057-fm-landing/
 ├── docs/
 │   └── CONEXION-RADIO.md           # Guía técnica para ingeniería de la emisora
 ├── index.html
-├── vercel.json                     # Build, caché y cabeceras para Vercel
+├── AGENTS.md                       # Contexto técnico para agentes de IA y desarrolladores
 └── README.md
 ```
 
